@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heartbeat · Network Command Centre</title>
+<style>
+:root{--bg:#050a12;--card:#0d1729;--text:#f4f6fc;--muted:#7899c1;--line:#1c2a40;--nav:#050a12;--blue:#ad70e8;--bluebg:#241b36;--green:#20cf88;--greenbg:#103b30;--amber:#ffb52e;--amberbg:#45331a;--shadow:0 8px 26px #0005;--red:#ff4058}
+[data-theme=dark]{--bg:#050a12;--card:#0d1729;--text:#f4f6fc;--muted:#7899c1;--line:#1c2a40;--nav:#050a12;--blue:#ad70e8;--bluebg:#241b36;--green:#20cf88;--greenbg:#103b30;--amber:#ffb52e;--amberbg:#45331a;--shadow:0 8px 26px #0005;--red:#ff4058}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Segoe UI,Arial}.app{min-height:100vh;display:grid;grid-template-columns:235px 1fr}.side{background:var(--nav);color:#eaf1f8;padding:22px 14px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a855d8,#7136b5);display:grid;place-items:center;font-weight:800;font-size:20px}.brand b{letter-spacing:.1em}.brand small{display:block;color:#9db1c9;font-size:9px;letter-spacing:.13em}.navlabel{color:#7188a2;font-size:10px;letter-spacing:.14em;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#b8c7d8;padding:11px 12px;border-radius:9px;text-align:left;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#241b36;color:white}.nav button.active{box-shadow:inset 3px 0 #a855d8}.sidefoot{margin-top:auto;border-top:1px solid #29394e;padding:15px 10px 0;color:#91a4bb;font-size:11px}.main{min-width:0}.top{height:68px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.muted{color:var(--muted)}.user{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;background:#dcecff;color:#1e67a1;display:grid;place-items:center;font-weight:700}.content{max-width:1500px;margin:auto;padding:27px 29px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}.head h1{margin:0 0 4px;font-size:24px;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted)}button{cursor:pointer;font:inherit}.primary,.outline,.theme{padding:9px 13px;border-radius:9px;font-weight:650}.primary{background:#382852;color:#f4f0ff;border:1px solid #7046a0}.outline,.theme{background:var(--card);border:1px solid var(--line);color:var(--text)}.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.kpi{padding:16px 18px}.kpihead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.kpi strong{display:block;font-size:28px;margin:10px 0 2px}.kpi small{color:var(--muted);font-size:10px}.icon{width:33px;height:33px;border-radius:10px;background:var(--bluebg);color:var(--blue);display:grid;place-items:center;font-size:17px}.cols{grid-template-columns:1.45fr 1fr;margin-bottom:15px}.cardhead{padding:16px 18px 12px;display:flex;justify-content:space-between;align-items:center}.cardhead h2{font-size:14px;margin:0}.cardbody{padding:0 18px 17px}.tag{font-size:10px;font-weight:700;border-radius:20px;padding:4px 8px;display:inline-block}.blue{background:var(--bluebg);color:var(--blue)}.green{background:var(--greenbg);color:var(--green)}.amber{background:var(--amberbg);color:var(--amber)}.gray{background:var(--bg);color:var(--muted);border:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.hospital{display:flex;align-items:center;gap:11px}.hicon{width:38px;height:38px;border-radius:10px;background:var(--bluebg);color:var(--blue);display:grid;place-items:center;font-size:18px}.hname{font-weight:700}.meta{font-size:11px;color:var(--muted);margin-top:3px}.stats{display:flex;gap:18px}.stats b{display:block;font-size:15px}.stats small{font-size:10px;color:var(--muted)}.topology{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:7px}.node{min-width:180px;text-align:center;border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:9px}.node b{display:block;font-size:12px}.node small{color:var(--muted);font-size:10px}.node.router{border-color:#a855d8}.node.switch{border-color:#65b998}.link{height:18px;width:2px;background:var(--green)}.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:350px}.branch{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px;text-align:center;font-size:11px}.branch small{display:block;color:var(--muted)}.bottom{grid-template-columns:1fr 1fr}.activity{padding:0 18px 12px}.activityrow{padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.activityrow small{display:block;color:var(--muted);margin-top:3px}.page.hidden{display:none}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.mapcard{padding:18px}.portscroll{overflow-x:auto}.portgrid{min-width:820px;display:grid;grid-template-columns:repeat(13,minmax(52px,1fr));gap:6px}.port{border:1px solid var(--line);border-radius:8px;min-height:86px;padding:6px 3px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}.port .num{font-size:10px;color:var(--muted);font-weight:700}.port .glyph{font-size:17px}.port .label{font-size:9px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}.port.ap{background:var(--bluebg);border-color:#8bbbe7;color:var(--blue)}.port.up{background:var(--greenbg);border:2px solid #20a477;color:var(--green)}.port.pending{background:var(--amberbg);border-color:#d6ad62;color:var(--amber)}.port.selected{outline:2px solid #a855d8;outline-offset:2px}.legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:11px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.detailbody{padding:0 18px 17px}.detailbody p{font-size:12px;color:var(--muted);line-height:1.5}.detailrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.detailrow:last-child{border:0}.notice{background:var(--bg);padding:12px;border-radius:9px;color:var(--muted);font-size:11px}.modules{grid-template-columns:repeat(3,1fr)}.module{padding:18px;cursor:pointer}.module h3{font-size:13px;margin:10px 0 5px}.module p{font-size:11px;color:var(--muted);margin:0}.footer{font-size:10px;color:var(--muted);margin-top:20px}
+@media(max-width:1000px){.app{grid-template-columns:200px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.content{padding:20px}}@media(max-width:700px){.app{display:block}.side{padding:12px;gap:12px}.sidefoot,.navlabel{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.top{height:56px;padding:0 14px}.content{padding:16px 12px}.head{flex-direction:column}.bottom,.detailgrid{grid-template-columns:1fr}.modules{grid-template-columns:1fr 1fr}}
+
+.upload-overlay{position:fixed;inset:0;background:#07132399;display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.upload-dialog{width:min(560px,100%);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 25px 80px #0004}
+.upload-dialog h2{margin:0 0 5px;font-size:18px}.upload-dialog p{font-size:12px;color:var(--muted)}
+
+.profilewrap{position:relative}.profilebtn{display:flex;align-items:center;gap:9px;background:transparent;border:0;color:var(--text);padding:3px;border-radius:9px}.profilebtn:hover{background:var(--bg)}.profiletext{text-align:left}.profiletext small{display:block;font-size:10px;color:var(--muted);margin-top:2px}.profilemenu{display:none;position:absolute;right:0;top:44px;width:205px;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:0 14px 36px #0002;padding:7px;z-index:30}.profilemenu.open{display:block}.profileinfo{padding:9px 10px 11px;border-bottom:1px solid var(--line);margin-bottom:5px}.profileinfo b,.profileinfo small{display:block}.profileinfo small{color:var(--muted);font-size:10px;margin-top:3px}.profilemenu button{width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:10px;border-radius:7px}.profilemenu button:hover{background:var(--bg);color:var(--red)}.signin-screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:var(--bg)}.signin-card{width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);text-align:center}.signin-card .mark{margin:0 auto 15px;color:white}.signin-card{background:linear-gradient(145deg,#0d1729,#09111f);border-color:#1c2a40}.signin-card h1{letter-spacing:.12em}.signin-card .primary{background:#382852;border-color:#7046a0}.signin-card h1{font-size:21px;margin:0 0 7px}.signin-card p{font-size:12px;color:var(--muted);line-height:1.6}.signin-card button{margin-top:12px}
+.app{display:none}.signin-screen{display:flex}.signin-card .signin-actions{display:grid;gap:9px;margin-top:16px}.signin-card .signin-actions button{width:100%;margin:0}.signin-card .secondary-note{margin-top:15px;padding:11px;background:var(--bg);border-radius:9px;text-align:left;font-size:11px}
+</style></head>
+<body><div class="app">
+<aside class="side"><div class="brand"><div class="mark">H</div><div><b>HEARTBEAT</b><small>NETWORK COMMAND CENTRE</small></div></div>
+<div><div class="navlabel">WORKSPACE</div><nav class="nav" id="nav">
+<button class="active" data-page="overview">▦ &nbsp; Overview</button><button data-page="inventory">▤ &nbsp; Hospital Inventory</button><button data-page="mapping">▦ &nbsp; Switch Port Mapping</button><button data-page="monitoring">◉ &nbsp; Device Monitoring</button><button data-page="transfers">⇄ &nbsp; Device Transfers</button><button data-page="replacements">⟳ &nbsp; Replacements</button></nav></div>
+<div><div class="navlabel">NETWORK & REPORTING</div><nav class="nav"><button data-page="topology">⌘ &nbsp; Network Topology</button><button data-page="logs">≡ &nbsp; Hospital Logs</button><button data-page="reports">▧ &nbsp; Reports</button></nav></div>
+<div class="sidefoot">Heartbeat IT Operations<br>Hospital Infrastructure Platform<br><br>Standalone frontend prototype</div></aside>
+<main class="main"><header class="top"><div class="muted">Workspace / <b id="crumb" style="color:var(--text)">Overview</b></div><div class="user"><button class="theme" id="theme">☾</button><div class="profilewrap"><button class="profilebtn" id="profileBtn" aria-expanded="false"><div class="avatar">IT</div><span class="profiletext"><b style="font-size:11px">IT Admin</b><small>Administrator ▾</small></span></button><div class="profilemenu" id="profileMenu"><div class="profileinfo"><b>IT Admin</b><small>Local preview account</small></div><button type="button" onclick="demoSignOut()">↪ &nbsp; Sign out</button></div></div></div></header>
+<div class="content">
+<section id="overview" class="page"><div class="head"><div><h1>Network Overview</h1><div class="sub">A central view of hospital infrastructure, assets and network operations.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="outline" onclick="openUpload()">↑ Upload Inventory</button><button class="primary" onclick="go('inventory')">＋ Add / View Assets</button></div></div>
+<div class="grid kpis">
+<div class="card kpi"><div class="kpihead">EAP devices down <span class="icon" style="background:var(--amberbg);color:var(--amber)">⌁</span></div><strong id="eapDownTotal">—</strong><small>Requires device heartbeat data</small></div>
+<div class="card kpi"><div class="kpihead">BLE devices down <span class="icon" style="background:var(--amberbg);color:var(--amber)">⌁</span></div><strong id="bleDownTotal">—</strong><small>Requires BLE gateway/device status</small></div>
+<div class="card kpi"><div class="kpihead">Replacements pending <span class="icon" style="background:var(--amberbg);color:var(--amber)">⟳</span></div><strong id="replacementPendingTotal">—</strong><small>Awaiting approved replacement records</small></div>
+<div class="card kpi"><div class="kpihead">Hospitals tracked <span class="icon">⌂</span></div><strong>1</strong><small>KIMS Nagpur mapping loaded</small></div></div>
+<div class="grid kpis" style="margin-top:-2px">
+<div class="card kpi"><div class="kpihead">Mapped switch ports <span class="icon">▦</span></div><strong>26</strong><small>KIMS Nagpur · 6th Floor · SW-1</small></div>
+<div class="card kpi"><div class="kpihead">AP port assignments <span class="icon">⌁</span></div><strong>13</strong><small>Not yet verified as EAP device count</small></div>
+<div class="card kpi"><div class="kpihead">Dedicated uplinks <span class="icon" style="background:var(--greenbg);color:var(--green)">⇧</span></div><strong>2</strong><small>P23 to SW-2 · P26 to ER605</small></div>
+<div class="card kpi"><div class="kpihead">Port assignments unknown <span class="icon" style="background:var(--amberbg);color:var(--amber)">?</span></div><strong>1</strong><small>Port 25 needs confirmation</small></div></div>
+<div class="card" style="margin-bottom:15px">
+<div class="cardhead"><h2>Overall hospital device health</h2><span class="tag amber">Live status not connected</span></div>
+<div class="cardbody" style="overflow-x:auto">
+<table class="table"><thead><tr><th>HOSPITAL</th><th>EAP TOTAL</th><th>EAP DOWN</th><th>BLE TOTAL</th><th>BLE DOWN</th><th>REPLACEMENT PENDING</th></tr></thead>
+<tbody><tr><td><b>KIMS Nagpur</b><div class="meta">6th Floor mapping available</div></td><td>—</td><td><span class="tag gray">Awaiting data</span></td><td>—</td><td><span class="tag gray">Awaiting data</span></td><td>—</td></tr>
+<tr><td><b>Other hospitals</b><div class="meta">Inventory not loaded</div></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+<div class="notice" style="margin-top:12px">Down counts and replacement totals will populate after EAP/BLE inventory and live monitoring/replacement records are connected. The 13 AP port labels in the KIMS mapping are not assumed to be 13 EAP devices or online/down devices.</div>
+</div></div>
+<div class="grid cols"><div class="card"><div class="cardhead"><h2>Hospital infrastructure</h2><span class="tag blue">Source mapping</span></div><div class="cardbody">
+<div class="row"><div class="hospital"><div class="hicon">⌂</div><div><div class="hname">KIMS Nagpur</div><div class="meta">Main Building · 6th Floor</div></div></div><span class="tag green">Mapping loaded</span></div>
+<div class="row"><div><b>Switch SW-1</b><div class="meta">IP address · 172.20.58.11</div></div><span class="tag blue">26 ports</span></div>
+<div class="row"><div class="stats"><div><b>13</b><small>AP assignments</small></div><div><b>10</b><small>Empty</small></div><div><b>2</b><small>Uplinks</small></div><div><b>1</b><small>Unspecified</small></div></div></div>
+</div></div>
+<div class="card"><div class="cardhead"><h2>Documented network path</h2><span class="tag green">Uplinks distinct</span></div><div class="cardbody"><div class="topology"><div class="node router"><b>ER605 Router</b><small>Destination: LAN 5</small></div><div class="link"></div><div class="node switch"><b>SW-1 · 172.20.58.11</b><small>KIMS Nagpur · 6th Floor</small></div><div style="font-size:10px;color:var(--green);font-weight:700">P23 → SW-2 / P26</div><div class="branches"><div class="branch"><b>SW-2</b><small>Full map pending</small></div><div class="branch"><b>ER605</b><small>SW-1 P26 → LAN 5</small></div></div></div><div class="meta" style="margin-top:9px">Documented links only; not a live connectivity test.</div></div></div></div>
+<div class="grid bottom"><div class="card"><div class="cardhead"><h2>Port allocation</h2><button class="outline" onclick="go('mapping')">Open port map →</button></div><div class="cardbody" id="allocation"></div></div>
+<div class="card"><div class="cardhead"><h2>Replacement overview</h2><span class="tag amber">Awaiting records</span></div><div class="cardbody">
+<div class="row"><div><b>Pending replacements</b><div class="meta">Devices approved and awaiting dispatch / installation</div></div><strong style="font-size:20px">—</strong></div>
+<div class="row"><div><b>In progress</b><div class="meta">Replacement device dispatched or being installed</div></div><strong style="font-size:20px">—</strong></div>
+<div class="row"><div><b>Completed</b><div class="meta">Old and new device history recorded</div></div><strong style="font-size:20px">—</strong></div>
+<div class="notice" style="margin-top:10px">Counts require replacement workflow records; no replacement data has been supplied yet.</div>
+</div></div>
+<div class="card"><div class="cardhead"><h2>Operational activity</h2><span class="tag gray">Source records</span></div><div class="activity"><div class="activityrow"><b>Switch mapping loaded</b><small>KIMS Nagpur · SW-1 · 6th Floor</small></div><div class="activityrow"><b>Uplink destination recorded</b><small>P23 → SW-2 / P26</small></div><div class="activityrow"><b>Router uplink recorded</b><small>P26 → ER605 / LAN 5</small></div><div class="activityrow"><b>Port 25 needs confirmation</b><small>Assignment not specified in source</small></div></div></div></div></section>
+<section id="mapping" class="page hidden"><div class="head"><div><h1>Switch Port Mapping</h1><div class="sub">Physical layout · Odd ports top row · Even ports bottom row.</div></div><span class="tag green">Unique uplink identity</span></div>
+<div class="toolbar"><div><span class="tag blue">KIMS Nagpur</span> <span class="tag gray">6th Floor</span> <span class="tag gray">SW-1</span> <span class="tag gray">172.20.58.11</span></div><button class="outline" onclick="window.print()">Print mapping</button></div>
+<div class="card mapcard"><div class="cardhead" style="padding:0 0 14px"><h2>26-port switch faceplate</h2><span class="sub">Select a port to inspect it</span></div><div class="portscroll"><div class="portgrid" id="odd"></div><div style="height:8px"></div><div class="portgrid" id="even"></div></div><div class="legend"><span>🔵 AP assignment</span><span>🟢 Uplink</span><span>⚪ Empty</span><span>🟠 Unspecified</span></div></div>
+<div class="detailgrid"><div class="card"><div class="cardhead"><h2>Port inspector</h2><span id="ptype" class="tag green">UPLINK</span></div><div class="detailbody"><div id="ptitle" style="font-size:25px;font-weight:750">P23</div><b id="plabel">SW-2 / P26</b><p id="pdetails">Destination connection recorded: SW-2 port 26.</p></div></div>
+<div class="card"><div class="cardhead"><h2>Uplink connection register</h2><span class="tag green">Dedicated links</span></div><div class="detailbody"><div class="detailrow"><b>SW-1 · P23</b><span>SW-2 · P26</span></div><div class="detailrow"><b>SW-1 · P26</b><span>ER605 · LAN 5</span></div><p>SW-2 model, IP and full port map have not been provided.</p></div></div></div></section>
+<section id="inventory" class="page hidden"><div class="head"><div><h1>Hospital Inventory</h1><div class="sub">Asset register and physical location hierarchy.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="outline" onclick="openUpload()">↑ Upload CSV</button><button class="primary" onclick="alert('Asset creation requires the application backend.')">＋ Add asset</button></div></div><div class="card"><div class="cardhead"><h2>Available source records</h2><span class="tag blue">KIMS Nagpur</span></div><div class="cardbody">
+<div class="notice" style="margin-bottom:14px">Import your hospital asset inventory using a CSV file. The uploaded file is read in this browser for preview; it is not sent to a server.</div>
+<div id="dropzone" onclick="document.getElementById('inventoryFile').click()" style="border:2px dashed var(--line);border-radius:12px;padding:25px;text-align:center;cursor:pointer;background:var(--bg)">
+<div style="font-size:26px;color:var(--blue)">↑</div><b>Choose a CSV file or drag it here</b><div class="sub" style="margin-top:5px">Supported format: .csv · Example columns: Device, Make, Model, Asset Serial, Floor, IP, MAC</div>
+<button class="primary" style="margin-top:13px" type="button">Browse files</button>
+</div>
+<input id="inventoryFile" type="file" accept=".csv,text/csv" style="display:none">
+<div id="uploadStatus" class="sub" style="margin-top:12px" aria-live="polite">No file uploaded yet.</div>
+<div id="csvPreview" style="display:none;margin-top:16px;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:13px">CSV preview</b><span id="csvCount" class="tag blue"></span></div>
+<table class="table" id="previewTable"></table>
+</div>
+</div></div></section>
+<section id="monitoring" class="page hidden"><div class="head"><div><h1>Device Monitoring</h1><div class="sub">Device health, heartbeat and connectivity events.</div></div></div><div class="card"><div class="cardbody" style="padding-top:18px"><div class="notice">Live monitoring is not connected in this standalone dashboard. Online/offline states are intentionally not fabricated. Connect device heartbeat, controller and switch telemetry to enable this module.</div></div></div></section>
+<section id="transfers" class="page hidden"><div class="head"><div><h1>Device Transfers</h1><div class="sub">Track movement between hospitals, floors and rooms.</div></div><button class="primary" onclick="alert('Transfer workflow requires the backend.')">＋ New transfer</button></div><div class="card"><div class="cardbody" style="padding-top:18px"><div class="notice">No transfer records have been supplied yet.</div></div></div></section>
+<section id="replacements" class="page hidden"><div class="head"><div><h1>Replacement Management</h1><div class="sub">Maintain old and replacement device history.</div></div><button class="primary" onclick="alert('Replacement workflow requires the backend.')">＋ New replacement</button></div><div class="card"><div class="cardbody" style="padding-top:18px"><div class="notice">No replacement records have been supplied. Offline alerts should lead to investigation and an approved replacement workflow—not automatic replacement.</div></div></div></section>
+<section id="topology" class="page hidden"><div class="head"><div><h1>Network Topology</h1><div class="sub">Documented device-to-device links.</div></div></div><div class="card"><div class="cardbody" style="padding:20px"><div class="topology"><div class="node router"><b>ER605 Router</b><small>LAN 5</small></div><div class="link"></div><div class="node switch"><b>SW-1 · 172.20.58.11</b><small>KIMS Nagpur · 6th Floor</small></div><div style="color:var(--green);font-size:11px;font-weight:700">SW-1 P23 → SW-2 P26</div><div class="node"><b>SW-2</b><small>Further details pending</small></div></div></div></div></section>
+<section id="logs" class="page hidden"><div class="head"><div><h1>Hospital Logs</h1><div class="sub">View hospital network, device and operational log records.</div></div><button class="primary" onclick="document.getElementById('hospitalLogFile').click()">↑ Upload Hospital Logs CSV</button></div>
+<div class="card" style="margin-bottom:16px"><div class="cardhead"><h2>Down device incident details</h2><span class="tag" style="background:rgba(220,70,70,.12);color:#d45b5b">3 demo incidents</span></div><div class="cardbody">
+<div class="notice" style="margin-bottom:13px"><b>Illustrative down-event examples only.</b> Hospital, floor, switch IP and port/AP labels use the supplied KIMS Nagpur SW-1 mapping where available. Ward, room, device IP/MAC and actual down status were not supplied, so they are shown as “Not provided” or marked as simulated. No real outage is being reported.</div>
+<div style="overflow:auto"><table class="table"><thead><tr><th>Detected time</th><th>Hospital</th><th>Building</th><th>Floor</th><th>Ward</th><th>Room</th><th>Switch</th><th>Switch IP</th><th>Port</th><th>Connected AP / device</th><th>Device IP / MAC</th><th>Issue</th><th>Action / correction</th></tr></thead><tbody>
+<tr><td>26-Nov-2026 09:32</td><td>KIMS Nagpur (demo)</td><td>Not provided</td><td>6th Floor</td><td>Not provided</td><td>Not provided</td><td>SW-1</td><td>172.20.58.11</td><td><b>P9</b></td><td>AP05-611-A, AP05-611-B</td><td>Not provided</td><td><span class="tag" style="background:rgba(220,70,70,.12);color:#d45b5b">Simulated down</span></td><td>Pending IT investigation; restoration not recorded</td></tr>
+<tr><td>26-Nov-2026 09:18</td><td>KIMS Nagpur (demo)</td><td>Not provided</td><td>6th Floor</td><td>Not provided</td><td>Not provided</td><td>SW-1</td><td>172.20.58.11</td><td><b>P11</b></td><td>AP07-613-A, AP07-613-B</td><td>Not provided</td><td><span class="tag" style="background:rgba(220,70,70,.12);color:#d45b5b">Simulated down</span></td><td>Pending IT investigation; restoration not recorded</td></tr>
+<tr><td>26-Nov-2026 08:56</td><td>KIMS Nagpur (demo)</td><td>Not provided</td><td>6th Floor</td><td>Not provided</td><td>Not provided</td><td>SW-1</td><td>172.20.58.11</td><td><b>P13</b></td><td>AP09-615</td><td>Not provided</td><td><span class="tag" style="background:rgba(220,70,70,.12);color:#d45b5b">Simulated down</span></td><td>Pending IT investigation; restoration not recorded</td></tr>
+</tbody></table></div>
+<div class="sub" style="margin-top:10px">For every real incident, the production system should capture detection time, hospital, building, floor, ward, room, switch name/IP, exact switch port, connected device ID, device IP/MAC, issue, assigned IT owner, action taken, corrected switch/port (if changed), restoration time and closure notes.</div>
+</div></div>
+<div class="card"><div class="cardhead"><h2>Hospital log records</h2><span class="tag blue" id="hospitalLogCount">8 sample records</span></div><div class="cardbody">
+<div class="notice" style="margin-bottom:14px"><b>DEMO SAMPLE DATA</b> — These illustrative records demonstrate the Hospital Logs dashboard. They are not actual hospital events or live device telemetry. Upload a CSV export to preview your real log records locally.</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+<input id="hospitalLogSearch" placeholder="Search hospital, device, event..." oninput="filterHospitalLogs()" style="min-width:220px;flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)">
+<select id="hospitalLogSeverity" onchange="filterHospitalLogs()" style="padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Info</option></select></div>
+<input id="hospitalLogFile" type="file" accept=".csv,text/csv" style="display:none" onchange="loadHospitalLogs(this.files[0])">
+<div id="hospitalLogStatus" class="sub" style="margin-bottom:12px">No log file uploaded.</div>
+<div style="overflow:auto"><table class="table" id="hospitalLogsTable"><thead><tr><th>Log details</th></tr></thead><tbody><tr><td class="sub">Upload a hospital log CSV to display records here.</td></tr></tbody></table></div>
+</div></div></section>
+<section id="reports" class="page hidden"><div class="head"><div><h1>Reports</h1><div class="sub">Export inventory and switch mapping records.</div></div></div><div class="card"><div class="cardhead"><h2>Available report</h2></div><div class="cardbody"><p class="sub">KIMS Nagpur · 6th Floor · SW-1 port allocation</p><button class="primary" onclick="downloadCSV()">Download port map CSV</button></div></div></section>
+<div class="footer">Heartbeat Network Command Centre · Standalone frontend prototype · No live network connection, authentication or database is configured.</div>
+</div></main></div>
+<div class="signin-screen" id="signinScreen">
+ <div class="signin-card">
+  <div class="mark">H</div><h1>HEARTBEAT</h1>
+  <p><b>Network Command Centre</b><br>Sign in to access Heartbeat.</p>
+  <div class="signin-actions">
+   <button class="primary" onclick="returnToDemo()">Continue to dashboard preview</button>
+   <button class="outline" type="button" disabled title="Microsoft Entra ID authentication is not configured yet">Sign in with Microsoft 365 · Setup required</button>
+  </div>
+  <div class="secondary-note"><b>Authentication status</b><br>Demo access is available now. Microsoft Entra ID SSO and Tailscale connectivity are not yet configured in this prototype.</div>
+ </div>
+</div>
+<script>
+function returnToDemo(){
+ document.getElementById("signinScreen").style.display="none";
+ document.querySelector(".app").style.display="grid";
+ const menu=document.getElementById("profileMenu"); if(menu) menu.classList.remove("open");
+}
+function demoSignOut(){
+ const menu=document.getElementById("profileMenu"); if(menu) menu.classList.remove("open");
+ document.querySelector(".app").style.display="none";
+ document.getElementById("signinScreen").style.display="flex";
+}
+document.getElementById("profileBtn").addEventListener("click",()=>{
+ const menu=document.getElementById("profileMenu");
+ menu.classList.toggle("open");
+ document.getElementById("profileBtn").setAttribute("aria-expanded",menu.classList.contains("open")?"true":"false");
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".profilewrap")){
+  const menu=document.getElementById("profileMenu"); if(menu) menu.classList.remove("open");
+  const btn=document.getElementById("profileBtn"); if(btn) btn.setAttribute("aria-expanded","false");
+ }
+});
+const ports=[["P1","EMPTY","empty"],["P3","EMPTY","empty"],["P5","EMPTY","empty"],["P7","EMPTY","empty"],["P9","AP05-611-A,B","ap"],["P11","AP07-613-A,B","ap"],["P13","AP09-615","ap"],["P15","AP11-617","ap"],["P17","EMPTY","empty"],["P19","EMPTY","empty"],["P21","EMPTY","empty"],["P23","SW-2 / P26","up"],["P25","NOT SPECIFIED","pending"],["P2","AP01-602","ap"],["P4","AP02-604","ap"],["P6","AP03-606","ap"],["P8","AP04-608","ap"],["P10","EMPTY","empty"],["P12","AP06-612-A,B","ap"],["P14","AP08-614-A,B","ap"],["P16","AP10-616","ap"],["P18","EMPTY","empty"],["P20","AP12-620-A,B","ap"],["P22","AP13-622-A,B","ap"],["P24","EMPTY","empty"],["P26","ER605 / LAN 5","up"]];
+const byId=Object.fromEntries(ports.map(p=>[p[0],p]));
+function portHTML(p){let [id,label,type]=p,g=type==="up"?"⇧":type==="ap"?"⌁":type==="pending"?"?":"—";return `<button class="port ${type}" data-port="${id}"><span class="num">${id}</span><span class="glyph">${g}</span><span class="label">${label}</span></button>`}
+document.getElementById("odd").innerHTML=ports.slice(0,13).map(portHTML).join("");document.getElementById("even").innerHTML=ports.slice(13).map(portHTML).join("");
+function inspect(id){let p=byId[id];document.querySelectorAll(".port").forEach(b=>b.classList.toggle("selected",b.dataset.port===id));document.getElementById("ptitle").textContent=p[0];document.getElementById("plabel").textContent=p[1];let typ=document.getElementById("ptype");typ.className="tag "+(p[2]==="up"?"green":p[2]==="ap"?"blue":p[2]==="pending"?"amber":"gray");typ.textContent=p[2]==="up"?"UPLINK":p[2]==="ap"?"AP ASSIGNMENT":p[2]==="pending"?"UNSPECIFIED":"EMPTY";document.getElementById("pdetails").textContent=p[2]==="up"?(id==="P23"?"Destination: SW-2 / P26. SW-2 IP and full map are not provided.":"Destination: ER605 router / LAN 5."):p[2]==="ap"?"Source label preserved. Device IP, MAC, VLAN and live status have not been supplied.":p[2]==="pending"?"Port 25 has no assignment specified. It is not assumed to be empty.":"This port is marked EMPTY in the supplied mapping."}
+document.getElementById("mapping").addEventListener("click",e=>{let b=e.target.closest("[data-port]");if(b)inspect(b.dataset.port)});
+function go(page){document.querySelectorAll(".page").forEach(s=>s.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));let names={overview:"Overview",inventory:"Hospital Inventory",mapping:"Switch Port Mapping",monitoring:"Device Monitoring",transfers:"Device Transfers",replacements:"Replacements",topology:"Network Topology",logs:"Hospital Logs",reports:"Reports"};document.getElementById("crumb").textContent=names[page];window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.getElementById("theme").onclick=()=>{let d=document.documentElement,dk=d.getAttribute("data-theme")==="dark";d.setAttribute("data-theme",dk?"light":"dark");document.getElementById("theme").textContent=dk?"☾":"☀"};
+let hospitalLogHeaders=["Timestamp","Hospital","Floor / Area","Device / System","Event","Severity","Status","Source"];
+let hospitalLogRows=[
+ ["2026-11-26 09:14:22","KIMS Nagpur (Sample)","6th Floor","SW-1 · 172.20.58.11","Switch heartbeat received","Info","Connected","Network monitor · Demo"],
+ ["2026-11-26 09:08:41","KIMS Nagpur (Sample)","6th Floor","SW-1 · Port 23","Uplink link state changed","Medium","Investigate","Switch event · Demo"],
+ ["2026-11-26 08:56:03","KIMS Nagpur (Sample)","6th Floor","AP09-615","Access point heartbeat missed","High","Open","Device monitor · Demo"],
+ ["2026-11-26 08:42:17","Manipal Hospital (Sample)","Pilot area","BLE Gateway-01","Gateway reported offline","Critical","Open","Device monitor · Demo"],
+ ["2026-11-26 08:30:55","Moolchand Hospital (Sample)","Ground Floor","LS-NT-S24-119","Inventory record updated","Info","Recorded","Audit trail · Demo"],
+ ["2026-11-26 08:21:09","KIMS Nagpur (Sample)","6th Floor","SW-1 · Port 26","Router uplink status checked","Low","Reviewed","Network monitor · Demo"],
+ ["2026-11-26 08:05:34","Manipal Hospital (Sample)","Pilot area","EAP-03","Firmware version review required","Medium","Pending review","Device monitor · Demo"],
+ ["2026-11-26 07:48:12","Moolchand Hospital (Sample)","1st Floor","LS-NT-S24-026","Device inventory verification completed","Info","Completed","Audit trail · Demo"]
+];
+function loadHospitalLogs(file){
+ if(!file)return;
+ const status=document.getElementById("hospitalLogStatus");
+ if(!file.name.toLowerCase().endsWith(".csv")){status.textContent="Please select a CSV file.";return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const rows=parseCSV(String(reader.result||""));
+  if(rows.length<2){status.textContent="The CSV appears empty or has no data rows.";return}
+  hospitalLogHeaders=rows[0].map(x=>x.trim()); hospitalLogRows=rows.slice(1);
+  status.textContent="Loaded "+hospitalLogRows.length+" rows from "+file.name+". Preview only — not saved to a server.";
+  document.getElementById("hospitalLogCount").textContent=hospitalLogRows.length+" records"; filterHospitalLogs();
+ };
+ reader.onerror=()=>status.textContent="Unable to read this file.";
+ reader.readAsText(file);
+}
+function filterHospitalLogs(){
+ const q=(document.getElementById("hospitalLogSearch").value||"").toLowerCase();
+ const severity=(document.getElementById("hospitalLogSeverity").value||"").toLowerCase();
+ const sevIndex=hospitalLogHeaders.findIndex(x=>/severity|level|priority/i.test(x));
+ const filtered=hospitalLogRows.filter(r=>(!q||r.join(" ").toLowerCase().includes(q))&&(!severity||sevIndex<0||String(r[sevIndex]||"").toLowerCase()===severity));
+ const table=document.getElementById("hospitalLogsTable");
+ if(!hospitalLogHeaders.length)return;
+ table.innerHTML="<thead><tr>"+hospitalLogHeaders.map(x=>"<th>"+escapeLogHtml(x)+"</th>").join("")+"</tr></thead><tbody>"+(filtered.length?filtered.map(r=>"<tr>"+hospitalLogHeaders.map((_,i)=>"<td>"+escapeLogHtml(r[i]||"")+"</td>").join("")+"</tr>").join(""):"<tr><td colspan='"+hospitalLogHeaders.length+"' class='sub'>No matching log records.</td></tr>")+"</tbody>";
+}
+function escapeLogHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+filterHospitalLogs();
+function downloadCSV(){let rows=[["Port","Assignment","Type"],...ports.map(p=>[p[0],p[1],p[2]])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="KIMS-Nagpur-SW1-Port-Mapping.csv";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("allocation").innerHTML=[["AP assignments",13,"#398fd0"],["Empty ports",10,"#9aa7b8"],["Uplink ports",2,"#159568"],["Unspecified",1,"#c18a2c"]].map(x=>`<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px"><b>${x[0]}</b><span>${x[1]} / 26</span></div><div style="height:7px;background:var(--bg);border-radius:8px;overflow:hidden"><div style="height:100%;width:${x[1]/26*100}%;background:${x[2]}"></div></div></div>`).join("");
+inspect("P23");
+
+function openUpload(){document.getElementById("uploadOverlay").style.display="flex";go("inventory")}
+function closeUpload(){document.getElementById("uploadOverlay").style.display="none"}
+function parseCSV(text){
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];
+  if(c==='"'&&quoted&&n==='"'){cell+='"';i++}
+  else if(c==='"'){quoted=!quoted}
+  else if(c===','&&!quoted){row.push(cell);cell=""}
+  else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row);row=[];cell=""}
+  else cell+=c;
+ }
+ if(cell.length||row.length){row.push(cell);if(row.some(x=>x.trim()!==""))rows.push(row)}
+ return rows;
+}
+function handleInventoryFile(file){
+ if(!file)return;
+ const status=document.getElementById("uploadStatus"),modalStatus=document.getElementById("modalUploadStatus");
+ if(!file.name.toLowerCase().endsWith(".csv")){status.textContent="Please choose a .csv file. Excel files are not supported in this prototype.";modalStatus.textContent=status.textContent;return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const rows=parseCSV(String(reader.result||""));
+  if(!rows.length){status.textContent="The CSV appears to be empty.";modalStatus.textContent=status.textContent;return}
+  const headers=rows[0],data=rows.slice(1);
+  const table=document.getElementById("previewTable");
+  table.innerHTML="<thead><tr>"+headers.map(h=>"<th>"+escapeHTML(h)+"</th>").join("")+"</tr></thead><tbody>"+
+    data.slice(0,30).map(r=>"<tr>"+headers.map((_,i)=>"<td>"+escapeHTML(r[i]||"")+"</td>").join("")+"</tr>").join("")+"</tbody>";
+  document.getElementById("csvPreview").style.display="block";
+  document.getElementById("csvCount").textContent=data.length+" data rows";
+  const msg="Loaded "+file.name+" · "+data.length+" data rows · showing up to 30 preview rows.";
+  status.textContent=msg;modalStatus.textContent=msg;
+ };
+ reader.onerror=()=>{status.textContent="Could not read this file.";modalStatus.textContent=status.textContent};
+ reader.readAsText(file);
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const fileInput=document.getElementById("inventoryFile");
+fileInput.addEventListener("change",e=>{handleInventoryFile(e.target.files[0]);document.getElementById("uploadOverlay").style.display="flex"});
+const dz=document.getElementById("dropzone"),md=document.getElementById("modalDrop");
+[dz,md].forEach(el=>{if(!el)return;el.addEventListener("dragover",e=>{e.preventDefault();el.style.borderColor="var(--blue)"});el.addEventListener("dragleave",()=>el.style.borderColor="var(--line)");el.addEventListener("drop",e=>{e.preventDefault();el.style.borderColor="var(--line)";handleInventoryFile(e.dataTransfer.files[0])})});
+
+</script>
+<div class="upload-overlay" id="uploadOverlay" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+ <div class="upload-dialog">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h2 id="uploadTitle">Upload hospital inventory</h2><p style="margin:4px 0 0">Select a CSV inventory file to preview its contents.</p></div><button class="outline" onclick="closeUpload()" aria-label="Close upload dialog">✕</button></div>
+  <div id="modalDrop" style="margin-top:17px;border:2px dashed var(--line);border-radius:11px;padding:24px;text-align:center;cursor:pointer" onclick="document.getElementById('inventoryFile').click()">
+   <div style="font-size:25px;color:var(--blue)">↑</div><b>Choose inventory CSV</b><div class="sub" style="margin-top:5px">CSV files only</div>
+  </div>
+  <div id="modalUploadStatus" class="sub" style="margin-top:12px">No file selected.</div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="outline" onclick="closeUpload()">Close</button><button class="primary" onclick="document.getElementById('inventoryFile').click()">Browse files</button></div>
+  <p style="margin:14px 0 0">Privacy note: this prototype parses the file locally in your browser. It does not upload it to a server or save it between sessions.</p>
+ </div>
+</div>
+</body></html>
