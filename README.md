@@ -1,4 +1,4 @@
-# Lifesigns Network Command Centre
+# HEARTBEAT – Hospital Network Command Centre
 
 ## Run locally
 1. Extract the ZIP.
