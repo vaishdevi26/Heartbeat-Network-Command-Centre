@@ -1,22 +1,28 @@
 # HEARTBEAT – Hospital Network Command Centre
 
-## Run locally
-1. Extract the ZIP.
-2. Open `index.html` in a modern browser.
-3. Use the left navigation to open modules.
-4. Use the top-right theme control for Light/Dark mode. Click the IT Admin profile to access the Sign out option (demo sign-out only).
-5. On Overview or Hospital Inventory, choose **Upload Inventory** / **Upload CSV** to select a CSV file and preview up to 30 rows.
-6. In Switch Port Mapping, select a port to inspect its assignment.
-7. In Reports, export the supplied KIMS Nagpur SW-1 port map as CSV.
+## Project Overview
 
-## Supported upload
-The upload option currently accepts CSV files only. It previews the file locally in the browser. It does not yet import records into a persistent database or upload files to a server. XLSX support, validation/mapping, database persistence and user permissions are future backend work.
+HEARTBEAT is a centralised Hospital Network and Device Asset Management System designed to monitor, manage and maintain IT infrastructure across multiple hospital locations.
 
-## Included KIMS Nagpur mapping
-- 6th Floor, SW-1, IP 172.20.58.11
-- 13 AP assignments, 10 empty ports, 2 uplinks, 1 unspecified port
-- P23 -> SW-2 / P26
-- P26 -> ER605 / LAN 5
+The platform provides visibility into network connectivity, device status, infrastructure assets, switch port assignments and IT incidents through a unified dashboard.
 
-## Scope
-Standalone frontend prototype; Microsoft Entra ID, API/backend, PostgreSQL, live device telemetry, alert delivery and multi-user editing are not connected. The Sign out control is a UI demonstration and does not terminate a real authenticated session.
+## Key Features
+
+- **Network Monitoring:** Monitor hospital network connectivity and device status.
+- **EAP & BLE Monitoring:** Track connectivity and disconnection incidents.
+- **Switch Port Mapping:** View switch-wise port assignments and network connections.
+- **Asset Management:** Maintain hardware inventory and device allocation records.
+- **Device Tracking:** Track device movements, replacements and locations.
+- **Incident Management:** Record and monitor network issues and resolution status.
+- **Reports & Analytics:** Generate monthly reports and analyse device incidents.
+- **Document Management:** Organise and access IT infrastructure documentation.
+
+## Project Objective
+
+To improve hospital IT infrastructure visibility, simplify device and asset management, and support efficient monitoring and incident resolution.
+
+## Technologies
+
+Frontend: HTML, CSS and JavaScript
+
+## Run Locally
